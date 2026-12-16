@@ -112,7 +112,7 @@ public class FixMetadataTool {
             if (flavour != PDFAFlavour.PDFUA_1 && flavour != PDFAFlavour.PDFUA_2) {
                 meta = meta.replace("FLAVOUR_PART", String.valueOf(flavour.getPart().getPartNumber()));
                 meta = meta.replace("FLAVOUR_LEVEL", PDFAFlavour.PDFA_4 != flavour ?
-                        "pdfaid:conformance=\"" + flavour.getLevel().getCode().toUpperCase() + "\" " : "");
+                        "pdfaid:conformance=\"" + flavour.getLevel().getCode().toUpperCase(Locale.ROOT) + "\" " : "");
             } else {
                 meta = meta.replace("TITLE", file.getName().substring(0, file.getName().length() - 4));
             }
